@@ -23,10 +23,10 @@
 
 ## 本地预览
 
-在项目根目录运行以下命令，然后打开 [本地预览](http://127.0.0.1:5173/)。
+在项目根目录用 Python 3 运行以下命令，然后打开 [本地预览](http://127.0.0.1:33333/)。默认端口为 `33333`，按 Ctrl+C 停止服务。
 
 ```sh
-python -m http.server 5173 --bind 127.0.0.1
+python preview.py
 ```
 
 网页直接读取 `assets/` 中的 WebP 文件。静态托管时将 `index.html`、`style.css`、`ride.js`、`coast.js`、`imagen.js` 和 `assets/` 放在同一目录。
