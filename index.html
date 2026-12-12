@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#80d4fc">
+  <title>黄色三幻神 · 一起骑</title>
+  <link rel="icon" href="./assets/feidudu.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./coast.js"></script>
+  <script defer src="./imagen.js"></script>
+  <script defer src="./ride.js"></script>
+</head>
+<body>
+  <main id="ride" aria-label="黄色三幻神骑行">
+    <header>
+      <h1><img src="./assets/logo.webp" alt="黄色三幻神"></h1>
+      <div class="versions" role="tablist" aria-label="画面版本">
+        <button id="model-tab" role="tab" aria-selected="true" aria-controls="stage" data-version="model">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
+          </svg>
+          3D 建模版
+        </button>
+        <button id="imagen-tab" role="tab" aria-selected="false" aria-controls="stage" data-version="imagen" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.5 4c.8 6.2 2.8 8.2 8.5 9-5.7.9-7.7 2.9-8.5 9-.9-6.1-2.9-8.1-8-9 5.1-.8 7.1-2.8 8-9zM19 1.5v7m-3.5-3.5h7"/>
+          </svg>
+          Imagen 版
+        </button>
+      </div>
+      <div class="utilities">
+        <button class="disc" id="sound" title="开启声音" aria-label="开启声音" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h3.6L12 4.5v15L6.6 15H3z" fill="currentColor" stroke-width="1.6"/>
+            <path class="muted" d="m16 9.5 5 5m0-5-5 5"/>
+            <path class="audible" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+        </button>
+        <button class="disc" id="fullscreen" title="全屏" aria-label="全屏">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="expand" d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/>
+            <path class="shrink" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section id="stage" role="tabpanel" aria-labelledby="model-tab">
+      <canvas id="scene" role="img" aria-label="牛来、肥嘟嘟和奶娃一起在海边骑自行车"></canvas>
+      <div id="notice" role="status" hidden></div>
+      <div class="controls">
+        <button id="pause" class="disc" title="暂停骑行" aria-label="暂停骑行">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">
+            <g class="pause-bars"><rect x="5" y="4" width="5" height="16" rx="1.7"/><rect x="14" y="4" width="5" height="16" rx="1.7"/></g>
+            <path class="play-triangle" d="M6.5 5.3a1.5 1.5 0 0 1 2.3-1.25l11 6.7a1.48 1.48 0 0 1 0 2.5l-11 6.7a1.5 1.5 0 0 1-2.3-1.25z"/>
+          </svg>
+        </button>
+        <div class="modes" role="group" aria-label="选择骑行角色">
+          <button data-mode="all" aria-pressed="true">
+            <span class="trio" aria-hidden="true">
+              <img data-character="niulai" src="./assets/niulai.webp" alt="">
+              <img data-character="feidudu" src="./assets/feidudu.webp" alt="">
+              <img data-character="naiwa" src="./assets/naiwa.webp" alt="">
+            </span>
+            一起骑
+          </button>
+          <button data-mode="niulai" aria-pressed="false"><img data-character="niulai" src="./assets/niulai.webp" alt="">牛来</button>
+          <button data-mode="feidudu" aria-pressed="false"><img data-character="feidudu" src="./assets/feidudu.webp" alt="">肥嘟嘟</button>
+          <button data-mode="naiwa" aria-pressed="false"><img data-character="naiwa" src="./assets/naiwa.webp" alt="">奶娃</button>
+        </div>
+        <button id="speed" class="disc" aria-label="骑行速度 1 倍，点击换速" title="切换骑行速度">1×</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
